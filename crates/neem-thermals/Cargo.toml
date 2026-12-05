@@ -8,9 +8,9 @@ license.workspace = true
 fake = []
 
 [dependencies]
-neem-thermals-core.workspace = true
 anyhow.workspace = true
 ctrlc.workspace = true
+neem-thermals-core.workspace = true
 
 [lints]
 workspace = true

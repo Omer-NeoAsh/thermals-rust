@@ -53,7 +53,14 @@ fn platform_backend() -> Option<Box<dyn Backend>> {
     Some(Box::new(fake_backend::FakeBackend::new()))
 }
 
-#[cfg(not(feature = "fake"))]
+#[cfg(all(target_os = "linux", not(feature = "fake")))]
+fn platform_backend() -> Option<Box<dyn Backend>> {
+    use neem_thermals_core::linux::Hwmon;
+
+    Some(Box::new(Hwmon::new(Hwmon::SYSTEM_ROOT)))
+}
+
+#[cfg(not(any(target_os = "linux", feature = "fake")))]
 fn platform_backend() -> Option<Box<dyn Backend>> {
     None
 }

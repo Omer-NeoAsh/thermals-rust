@@ -7,6 +7,8 @@ mod sensor;
 mod sensor_id;
 mod value;
 
+pub mod linux;
+
 pub use backend::Backend;
 pub use celsius::Celsius;
 pub use device_id::DeviceId;
